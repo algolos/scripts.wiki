@@ -16,3 +16,10 @@ show max_connections`
 `
 pg_dump -h 127.0.0.1 -p 5432 -U stolon -d metabase > rkn_metabase_bu_uat.sql
 `
+
+# Ansible
+
+### Do ping to all hosts
+`
+ansible all  -i ./hosts -m ping --extra-vars 'ansible_user=user ansible_password=password'
+`
