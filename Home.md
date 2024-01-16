@@ -2,31 +2,35 @@ Welcome to the scripts wiki!
 
 # JQ
 ### Script returns uncode list of secrets without helm release information
-`kubectl get secret -n erir-prod  -o json | jq '[.items[] | { "name": .metadata.name, "data": .data | map_values(@base64d)} | select (.name | startswith("sh.helm.release") | not)]'`
+```bash
+kubectl get secret -n erir-prod  -o json | jq '[.items[] | { "name": .metadata.name, "data": .data | map_values(@base64d)} | select (.name | startswith("sh.helm.release") | not)]'
+```
 
 # PSQL 
 ### Script to get info about number of connections to Postgre DB.
-`select usename, count(*) from pg_stat_activity group by usename;
+```sql
+select usename, count(*) from pg_stat_activity group by usename;
 
 select count(*) from pg_stat_activity;
 
-show max_connections`
+show max_connections
+```
 
 ### Create backup of exact database(metabase)
-`
+```bash
 pg_dump -h 127.0.0.1 -p 5432 -U stolon -d metabase > rkn_metabase_bu_uat.sql
-`
+```
 
 # Ansible
 
 ### Do ping to all hosts
-`
+```bash
 ansible all  -i ./hosts -m ping --extra-vars 'ansible_user=user ansible_password=password'
-`
+```
 ### Create users with password
 
 inventory
-`
+```text
 [all:vars]
 ansible_ssh_user=user
 ansible_ssh_pass='password'
@@ -40,8 +44,8 @@ ansible_become_method= sudo
 10.135.20.5
 10.135.20.6
 10.135.20.7
-`
+```
 command:
-`
+```bash
 ansible -i hosts masters -m user -a "name=cleaner-user password={{ newpassword|password_hash('sha512') }} state=present createhome=yes" -b --extra-vars "newpassword=my_good_pass"
-`
+```
