@@ -11,3 +11,8 @@ Welcome to the scripts wiki!
 select count(*) from pg_stat_activity;
 
 show max_connections`
+
+### Create backup of exact database(metabase)
+`
+pg_dump -h 127.0.0.1 -p 5432 -U stolon -d metabase > rkn_metabase_bu_uat.sql
+`
