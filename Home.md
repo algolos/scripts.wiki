@@ -23,3 +23,25 @@ pg_dump -h 127.0.0.1 -p 5432 -U stolon -d metabase > rkn_metabase_bu_uat.sql
 `
 ansible all  -i ./hosts -m ping --extra-vars 'ansible_user=user ansible_password=password'
 `
+### Create users with password
+
+inventory
+`
+[all:vars]
+ansible_ssh_user=user
+ansible_ssh_pass='password'
+ansible_become_pass= 'password'
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+become_user= root
+ansible_connnection= ssh
+ansible_become_method= sudo
+
+[masters]
+10.135.20.5
+10.135.20.6
+10.135.20.7
+`
+command:
+`
+ansible -i hosts masters -m user -a "name=cleaner-user password={{ newpassword|password_hash('sha512') }} state=present createhome=yes" -b --extra-vars "newpassword=my_good_pass"
+`
