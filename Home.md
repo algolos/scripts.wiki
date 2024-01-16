@@ -49,3 +49,12 @@ command:
 ```bash
 ansible -i hosts masters -m user -a "name=cleaner-user password={{ newpassword|password_hash('sha512') }} state=present createhome=yes" -b --extra-vars "newpassword=my_good_pass"
 ```
+
+### Create group 'containerd', change group for file and add exist user to 'containerd'.
+```bash
+ansible -i hosts workers -m group -a "name=containerd state=present" -b
+
+ansible -i hosts workers -m user -a "name=cleaner-user groups=containerd append=yes" -b
+
+ansible -i hosts workers -m file -a "path=/var/run/containerd/containerd.sock group=containerd" -b
+```
