@@ -58,3 +58,10 @@ ansible -i hosts workers -m user -a "name=cleaner-user groups=containerd append=
 
 ansible -i hosts workers -m file -a "path=/var/run/containerd/containerd.sock group=containerd" -b
 ```
+
+# Bash
+
+### Clean files older than 30 days
+```bash
+find /opt/backup -type f -mtime +30 -delete 
+```
