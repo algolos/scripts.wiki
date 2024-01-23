@@ -65,3 +65,8 @@ ansible -i hosts workers -m file -a "path=/var/run/containerd/containerd.sock gr
 ```bash
 find /opt/backup -type f -mtime +30 -delete 
 ```
+
+### Get process that use exact port
+```bash
+sudo lsof -i -P -n | grep 5000 
+```
