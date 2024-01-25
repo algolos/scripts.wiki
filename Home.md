@@ -5,6 +5,10 @@ Welcome to the scripts wiki!
 ```bash
 kubectl get secret -n erir-prod  -o json | jq '[.items[] | { "name": .metadata.name, "data": .data | map_values(@base64d)} | select (.name | startswith("sh.helm.release") | not)]'
 ```
+### Get IPs of crawler-service pods
+```bash
+kubectl get pod -n erir-prod  -o json | jq '[.items[] | { "name": .metadata.name, "ip": .status.podIP }| select (.name | startswith("crawler-service"))]'
+```
 
 # PSQL 
 ### Script to get info about number of connections to Postgre DB.
