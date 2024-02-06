@@ -75,7 +75,7 @@ find /opt/backup -type f -mtime +30 -delete
 sudo lsof -i -P -n | grep 5000 
 ```
 
-### Download packages with dependeces
+### Download packages with dependences
 ```bash
 PACKAGES="percona-pg-stat-monitor14"
 
