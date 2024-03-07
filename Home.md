@@ -83,3 +83,12 @@ apt-get download $(apt-cache depends --recurse --no-recommends --no-suggests \
   --no-conflicts --no-breaks --no-replaces --no-enhances \
   --no-pre-depends ${PACKAGES} | grep "^\w")
 ```
+### Replace word to several lines
+```bash
+DATA="emdo-kube-4
+10.144.41.40 emdo-kube-4
+10.144.41.41 emdo-kube-5
+10.144.41.42 emdo-kube-6";
+
+sed "s/ubuntu-ga/${DATA//$'\n'/\\n}/" /etc/hosts
+```
