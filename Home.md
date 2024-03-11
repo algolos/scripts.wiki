@@ -3,11 +3,11 @@ Welcome to the scripts wiki!
 # JQ
 ### Script returns uncode list of secrets without helm release information
 ```bash
-kubectl get secret -n erir-prod  -o json | jq '[.items[] | { "name": .metadata.name, "data": .data | map_values(@base64d)} | select (.name | startswith("sh.helm.release") | not)]'
+kubectl get secret -n prod  -o json | jq '[.items[] | { "name": .metadata.name, "data": .data | map_values(@base64d)} | select (.name | startswith("sh.helm.release") | not)]'
 ```
 ### Get IPs of crawler-service pods
 ```bash
-kubectl get pod -n erir-prod  -o json | jq '[.items[] | { "name": .metadata.name, "ip": .status.podIP }| select (.name | startswith("crawler-service"))]'
+kubectl get pod -n prod  -o json | jq '[.items[] | { "name": .metadata.name, "ip": .status.podIP }| select (.name | startswith("crawler-service"))]'
 ```
 
 # PSQL 
