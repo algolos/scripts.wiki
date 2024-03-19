@@ -90,5 +90,5 @@ DATA="emdo-kube-4
 10.144.41.41 emdo-kube-5
 10.144.41.42 emdo-kube-6";
 
-sed "s/ubuntu-ga/${DATA//$'\n'/\\n}/" /etc/hosts
+sed - "s/ubuntu-ga/${DATA//$'\n'/\\n}/" /etc/hosts;
 ```
