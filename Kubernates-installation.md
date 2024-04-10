@@ -1,5 +1,7 @@
 # Kubernetes
 
+Преднастройка haproxy и keepalived для высокодоступоности: https://github.com/kubernetes/kubeadm/blob/main/docs/ha-considerations.md 
+
 Установка осуществляется с помощью kubeadm. О процессе подготовки нод и установки указано в [офф.документации](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/).
 
 Для cgroup используется systemd, поэтому это надо учитывать при конфигурации containerd и при инициализации кластера.
