@@ -1,4 +1,8 @@
-### Installation microk8s on Astra Linux
+### Preinstallation
+
+https://discuss.kubernetes.io/t/adding-a-worker-node-only-with-microk8s/14801
+
+### Installation microk8s node on Astra Linux
 ```bash
 cat << EOF > ~/install_microk8s.sh
 #!/bin/bash
