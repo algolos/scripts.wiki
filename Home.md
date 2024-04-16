@@ -92,3 +92,9 @@ DATA="emdo-kube-4
 
 sed -i "s/ubuntu-ga/${DATA//$'\n'/\\n}/" /etc/hosts;
 ```
+
+# Docker
+### Delete images with `none` tags
+```bash
+docker image prune --filter="dangling=true"
+```
