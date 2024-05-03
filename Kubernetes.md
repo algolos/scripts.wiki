@@ -2,3 +2,8 @@
 ```bash
 sudo kubectl run -it --image=jrecord/nettools nettools --restart=Never --namespace=edo
 ```
+
+### Rolling restart pods
+```bash
+sudo kubectl rollout restart -n edo deployment/edo-radius
+```
