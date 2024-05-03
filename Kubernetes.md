@@ -16,3 +16,7 @@ sudo kubectl scale --current-replicas=2 --replicas=3 -n edo deployment/mysql
 ```bash
 sudo kubectl logs -n edo -l app=edo-flow-service
 ```
+### Port-forward
+```bash
+sudo kubectl port-forward --address localhost,10.19.21.23 -n edo service/efros-posgresqlbit-pgpool 5432:5432
+```
