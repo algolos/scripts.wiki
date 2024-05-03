@@ -7,3 +7,8 @@ sudo kubectl run -it --image=jrecord/nettools nettools --restart=Never --namespa
 ```bash
 sudo kubectl rollout restart -n edo deployment/edo-radius
 ```
+
+### Scale deployment
+```
+sudo kubectl scale --current-replicas=2 --replicas=3 -n edo deployment/mysql
+```
