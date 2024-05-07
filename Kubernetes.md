@@ -1,3 +1,7 @@
+### Open bash in pod
+```bash
+sudo kubectl exec -it edo-radius-58cfb45bd6-vj6hh -n edo -- /bin/bash
+```
 ### Run diagnostic network pod 
 ```bash
 sudo kubectl run -it --image=jrecord/nettools nettools --restart=Never --namespace=edo
