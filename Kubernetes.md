@@ -30,8 +30,13 @@ kubectl create secret tls domain-tls -n edo --certificate-authority=./ca.crt \
                                                 --cert=./tls.crt \
                                                 --key=./tls.key
 ```
-### Helm upgrade
+### Helm get custom values
+```bash
+sudo helm -n edo get values efros
 ```
+
+### Helm upgrade
+```bash
 $POSTGRES_PASSWORD=$(kubectl get secret --namespace edo efros-posgresqlbit-postgresql -o jsonpath="{.data.password}")
 $REPMNGR_PASSWORD=$(kubectl get secret --namespace edo efros-posgresqlbit-postgresql -o jsonpath="{.data.repmgr-password}")
 helm upgrade efros C:\Git\edo-helm-chart --namespace edo --kubeconfig=C:\Users\rozdobara-e\.kube\config \
