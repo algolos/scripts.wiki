@@ -26,7 +26,7 @@ sudo kubectl port-forward --address localhost,10.19.21.23 -n edo service/efros-p
 ```
 ### Create secret from files in current dir
 ```bash
-kubectl create secret generic domain-tls -n edo --from-file=ca.crt=./ca.crt \ 
-                                                --from-file=tls.crt=./tls.crt \
-                                                --from-file=tls.key=./tls.key
+kubectl create secret tls domain-tls -n edo --certificate-authority=./ca.crt \ 
+                                                --cert=./tls.crt \
+                                                --key=./tls.key
 ```
