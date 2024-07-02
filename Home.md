@@ -98,3 +98,8 @@ sed -i "s/ubuntu-ga/${DATA//$'\n'/\\n}/" /etc/hosts;
 ```bash
 docker image prune --filter="dangling=true"
 ```
+
+# Unusal method to get files from host
+```bash
+python3 -m http.server 6443
+```
