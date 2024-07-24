@@ -103,3 +103,10 @@ docker image prune --filter="dangling=true"
 ```bash
 python3 -m http.server 6443
 ```
+
+# Add and delete virtual ip to exist interface eth0
+```bash
+ip add r 10.116.48.200/24 dev eth0
+
+ip addr del 10.116.48.200/24 dev eth0
+```
