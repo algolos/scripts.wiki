@@ -122,5 +122,5 @@ crictl rmp -f $(crictl ps -a | grep "haproxy"|  awk '{print $9}')
 # tcpdump
 ### Get logs for wireshark
 ```
-sudo tcpdump -i eth0 -s 65535 -w tcpdump-48-2.txt
+sudo tcpdump -i eth0 -s 65535 -w tcpdump-48-2.pcap
 ```
