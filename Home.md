@@ -113,7 +113,7 @@ ip addr del 10.116.48.200/24 dev eth0
 # crictl
 ### Logs container by name
 ```bash
-crictl logs $(crictl ps -a | grep "haproxy"|  awk '{print $1}')
+watch crictl logs $(crictl ps -a | grep "haproxy"|  awk '{print $1}')
 ```
 ### Delete pod by name
 ```
