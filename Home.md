@@ -124,3 +124,9 @@ crictl rmp -f $(crictl ps -a | grep "haproxy"|  awk '{print $9}')
 ```
 sudo tcpdump -i eth0 -s 65535 -w tcpdump-48-2.pcap
 ```
+
+# watch
+### Get progress of copy files
+```bash
+cp ubuntu-15.10-desktop-amd64.iso /home/tecmint/ & watch -n 0.1 du -s /home/tecmint/ubuntu-15.10-desktop-amd64.iso
+```
