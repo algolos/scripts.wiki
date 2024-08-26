@@ -129,6 +129,12 @@ sudo tcpdump -i eth0 -s 65535 -w tcpdump-48-2.pcap
 sudo tcpdump -i any port 2181 or -i any port 2888
 ```
 
+# netstat
+### Get info about listening proces and port
+```bash
+netstat -a
+```
+
 # watch
 ### Get progress of file copy
 ```bash
