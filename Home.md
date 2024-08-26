@@ -124,6 +124,10 @@ crictl rmp -f $(crictl ps -a | grep "haproxy"|  awk '{print $9}')
 ```
 sudo tcpdump -i eth0 -s 65535 -w tcpdump-48-2.pcap
 ```
+### Get packages of 2181 and 2888 ports from any interfaces
+```
+sudo tcpdump -i any port 2181 or -i any port 2888
+```
 
 # watch
 ### Get progress of file copy
