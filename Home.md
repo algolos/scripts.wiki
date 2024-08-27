@@ -75,13 +75,14 @@ find /opt/backup -type f -mtime +30 -delete
 sudo lsof -i -P -n | grep 5000 
 ```
 
-### Download packages with dependences
+### Download packages with dependences in current folder
 ```bash
-PACKAGES="percona-pg-stat-monitor14"
-
+sudo docker run -it -v $(pwd):/root/ --rm debian:buster  bash -c 'apt update &&\
+cd /root/ &&\
+PACKAGES="nmap" &&\
 apt-get download $(apt-cache depends --recurse --no-recommends --no-suggests \
   --no-conflicts --no-breaks --no-replaces --no-enhances \
-  --no-pre-depends ${PACKAGES} | grep "^\w")
+  --no-pre-depends ${PACKAGES} | grep "^\w")'
 ```
 ### Replace word to several lines
 ```bash
