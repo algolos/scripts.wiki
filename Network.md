@@ -23,3 +23,7 @@ sudo tcpdump -i any port 2181 or -i any port 2888
 ```bash
 netstat -a
 ```
+# Get default interface
+```bash
+ip route show to 0.0.0.0/0
+```
