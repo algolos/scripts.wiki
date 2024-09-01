@@ -30,8 +30,7 @@ ip link set dev br0 up
 # Подключение к br0 интерфейса root и 
 ip link set enp0s25 master br0
 ip link set veth0 master br0
-ip netns exec net1 ip route add default via 192.168.2.100
-ip netns exec net1 ip r
+# Добавление ip адреса для br0
 ip addr add 192.168.2.1/24 dev br0
 
 # Пинг из пространства имен net1 в основное пространство имен
