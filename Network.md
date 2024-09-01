@@ -34,7 +34,7 @@ ip link set veth0 master br0
 ip addr add 192.168.2.1/24 dev br0
 
 # Пинг из пространства имен net1 в основное пространство имен
-sudo ip netns exec ns1 ping 192.168.2.1
+sudo ip netns exec net1 ping 192.168.2.1
 
 # Пинг из основного пространства имен в net1
 ping 192.168.2.101
