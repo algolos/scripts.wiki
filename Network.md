@@ -2,12 +2,43 @@
 ```bash
 python3 -m http.server 6443
 ```
-
-# Add and delete virtual ip to exist interface eth0
+#Interfaces
+### Add and delete virtual ip to exist interface eth0
 ```bash
 ip add r 10.116.48.200/24 dev eth0
 
 ip addr del 10.116.48.200/24 dev eth0
+```
+### Create namespace linked to root namespace via bridge
+```bash
+# Включите IP-форвардинг
+sysctl -w net.ipv4.ip_forward=1
+# Создание сетевого пространства имен
+ip netns add net1
+# Создание пары виртуальных интерфейсов
+ip link add veth0 type veth peer name veth1
+# Привязка интерфейса к пространству имен
+ip link set veth1 netns net1
+# Включение и настройка интерфейса в пространстве имен net1
+ip netns exec net1 ip addr add 192.168.2.101/24 dev veth1
+ip netns exec net1 ip link set dev veth1 up
+# Включение интерфейса
+ip link set dev veth0 up
+# Создание и включение интерфейса типа bridge
+ip link add br0 type bridge
+ip link set dev br0 up
+# Подключение к br0 интерфейса root и 
+ip link set enp0s25 master br0
+ip link set veth0 master br0
+ip netns exec net1 ip route add default via 192.168.2.100
+ip netns exec net1 ip r
+ip addr add 192.168.2.1/24 dev br0
+
+# Пинг из пространства имен net1 в основное пространство имен
+sudo ip netns exec ns1 ping 192.168.2.1
+
+# Пинг из основного пространства имен в net1
+ping 192.168.2.101
 ```
 # tcpdump
 ### Get logs for wireshark
