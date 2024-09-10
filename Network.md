@@ -57,3 +57,8 @@ netstat -a
 ```bash
 ip route show to 0.0.0.0/0
 ```
+# Openssl
+### Check open ports
+```bash
+openssl s_client -connect 10.116.48.2:443
+```
