@@ -62,3 +62,8 @@ ip route show to 0.0.0.0/0
 ```bash
 openssl s_client -connect 10.116.48.2:443
 ```
+
+# Create ssh tunnel
+```bash
+ssh -L 51821:172.17.0.2:51821 -N -f root@89.110.85.120
+```
