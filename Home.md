@@ -99,6 +99,12 @@ sed -i "s/ubuntu-ga/${DATA//$'\n'/\\n}/" /etc/hosts;
 ```bash
 docker image prune --filter="dangling=true"
 ```
+```bash
+# Delete all containers except nexus and edo-installer
+nerdctl rm -f $(nerdctl ps -aq | grep -v -E $(nerdctl ps -aq --filter name='nexus' --filter name='edo-installer' | paste -sd "|" -)) 2>/dev/null
+# Delete all images except edo-kube-installer and nexus3
+nerdctl rmi -f $(nerdctl images -q | grep -v -E $(nerdctl images -q --filter=reference='edo-kube-installer|nexus3' | paste -sd "|" -))
+```
 
 # crictl
 ### Logs container by name
