@@ -62,8 +62,12 @@ ip route show to 0.0.0.0/0
 ```bash
 openssl s_client -connect 10.116.48.2:443
 ```
-
-# Create ssh tunnel
+# ssh
+### Create ssh tunnel
 ```bash
 ssh -L 51821:172.17.0.2:51821 -N -f root@89.120.77.120
+```
+### Copy public key from windows to linux
+```sh
+type $HOME\.ssh\id_rsa.pub | ssh user@host "mkdir -p .ssh && tee .ssh/authorized_keys"
 ```
