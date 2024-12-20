@@ -43,7 +43,7 @@ helm upgrade efros C:\Git\edo-helm-chart --namespace edo --kubeconfig=C:\Users\r
  --set posgresqlbit.postgresql.password=$POSTGRES_PASSWORD \
  --set posgresqlbit.postgresql.repmgrPassword=$REPMNGR_PASSWORD
 ```
-# Get special pod by labels
+### Get special pod by labels
 ```bash
 kubectl get po -n kube-system -L 'component in (kube-controller-manager,kube-scheduler,etcd,kube-apiserver)' - L k8s-app=kube-proxy -w
 ```
