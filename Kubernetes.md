@@ -45,5 +45,5 @@ helm upgrade efros C:\Git\edo-helm-chart --namespace edo --kubeconfig=C:\Users\r
 ```
 # Get special pod by labels
 ```bash
-kubectl get po -n kube-system -l 'component in (kube-controller-manager,kube-scheduler,etcd,kube-apiserver),k8s-app in (kube-proxy)' -w
+kubectl get po -n kube-system -L 'component in (kube-controller-manager,kube-scheduler,etcd,kube-apiserver)' - L k8s-app=kube-proxy -w
 ```
