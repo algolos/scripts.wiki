@@ -105,7 +105,10 @@ nerdctl rm -f $(nerdctl ps -aq | grep -v -E $(nerdctl ps -aq --filter name='nexu
 # Delete all images except edo-kube-installer and nexus3
 nerdctl rmi -f $(nerdctl images -q | grep -v -E $(nerdctl images -q --filter=reference='edo-kube-installer|nexus3' | paste -sd "|" -))
 ```
-
+### Use insecure registry
+```
+echo "password" | sudo nerdctl --insecure-registry login -u admin --password-stdin nexus:5000
+```
 # crictl
 ### Logs container by name
 ```bash
