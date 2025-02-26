@@ -47,3 +47,7 @@ helm upgrade efros C:\Git\edo-helm-chart --namespace edo --kubeconfig=C:\Users\r
 ```bash
 kubectl get po -n kube-system -L 'component in (kube-controller-manager,kube-scheduler,etcd,kube-apiserver)' - L k8s-app=kube-proxy -w
 ```
+### Get data from etcd
+```bash
+etcdctl --endpoints=https://127.0.0.1:2379     --cacert=/etc/kubernetes/pki/etcd/ca.crt     --cert=/etc/kubernetes/pki/apiserver-etcd-client.crt     --key=/etc/kubernetes/pki/apiserver-etcd-client.key     get "/skydns" --prefix
+```
