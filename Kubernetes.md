@@ -49,5 +49,9 @@ kubectl get po -n kube-system -L 'component in (kube-controller-manager,kube-sch
 ```
 ### Get data from etcd
 ```bash
-etcdctl --endpoints=https://127.0.0.1:2379     --cacert=/etc/kubernetes/pki/etcd/ca.crt     --cert=/etc/kubernetes/pki/apiserver-etcd-client.crt     --key=/etc/kubernetes/pki/apiserver-etcd-client.key     get "/skydns" --prefix
+etcdctl --endpoints=https://127.0.0.1:2379 \
+ --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+ --cert=/etc/kubernetes/pki/apiserver-etcd-client.crt \
+ --key=/etc/kubernetes/pki/apiserver-etcd-client.key \
+ get "/skydns" --prefix
 ```
